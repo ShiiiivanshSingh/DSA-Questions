@@ -3,7 +3,12 @@ public:
     typedef long long ll;
 
     ll gcd(ll x, ll y) {
-        return y == 0 ? x : gcd(y, x % y);
+        while (y != 0) {
+            ll t = x % y;
+            x = y;
+            y = t;
+        }
+        return x;
     }
 
     ll lcm(ll x, ll y) {
@@ -26,8 +31,11 @@ public:
         ll lo = 1, hi = 2000000000LL;
         while (lo < hi) {
             ll mid = lo + (hi - lo) / 2;
-            if (count(mid) >= n) hi = mid;
-            else lo = mid + 1;
+            if (count(mid) >= n) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
         }
         return (int)lo;
     }
