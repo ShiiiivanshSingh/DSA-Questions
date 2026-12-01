@@ -10,6 +10,6 @@ public:
 
                 else if (g[i][j] > 0)  return 0;
             }
-        return true;
+        return 1;
     }
 };
