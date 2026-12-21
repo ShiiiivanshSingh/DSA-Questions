@@ -8,15 +8,15 @@ class Solution {
         bool& v = vis[i][j][d + 999];
         if (v)
             return false;
-        v = true;
+        v = 1;
         if (d <= 0 && i < a.size() && isdigit(a[i]))
             for (int e = i, n = 0; e < a.size() && isdigit(a[e]); e++)
                 if (go(e + 1, j, d + (n = n * 10 + a[e] - '0')))
-                    return true;
+                    return 1;
         if (d >= 0 && j < b.size() && isdigit(b[j]))
             for (int e = j, n = 0; e < b.size() && isdigit(b[e]); e++)
                 if (go(i, e + 1, d - (n = n * 10 + b[e] - '0')))
-                    return true;
+                    return 1;
         if (d < 0 && i < a.size() && !isdigit(a[i]))
             return go(i + 1, j, d + 1);
         if (d > 0 && j < b.size() && !isdigit(b[j]))
